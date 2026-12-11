@@ -1,11 +1,11 @@
-# 🔌 Macro-Architecture Integration: Embedding `Selective8Subgroup` into Causal LLM-Transformers, MoE & CNNs (PyTorch)
+#  Macro-Architecture Integration: Embedding `Selective8Subgroup` into Causal LLM-Transformers, MoE & CNNs (PyTorch)
 
 **Author:** Arsenii Shabrov  
 **Framework:** PyTorch, Torchvision, NumPy  
 
 ---
 
-## 📌 Overview & Experimental Protocol
+##  Overview & Experimental Protocol
 
 Instead of testing custom layers only in isolation, this repository evaluates what happens when **`Selective8Subgroup`** (8-subgroup relational comparison routing `==`, `<`, `>` with Euclidean energy conservation $\sqrt{\alpha}$ vs. $\sqrt{1-\alpha}$) is embedded as a **drop-in replacement for standard `FFN` / `MLP` blocks** inside three established macro-architectures:
 
@@ -17,7 +17,7 @@ All experiments are run across **3 fixed random seeds (`42, 123, 2026`)**, repor
 
 ---
 
-## 📊 Honest Integration Results (3 Seeds: `42, 123, 2026`)
+##  Honest Integration Results (3 Seeds: `42, 123, 2026`)
 
 ### Part 1: Multi-Step Spatial Planning (`Maze 15×15 Shortest Path`) — **WIN**
 
@@ -52,7 +52,7 @@ On continuous RGB image features extracted by `Conv2d` layers, a smooth `MLP` cl
 
 ---
 
-## 🔍 Honest Engineering Conclusions
+##  Honest Engineering Conclusions
 
 1. **Structural Strength (`Maze 15×15`):** `Selective8Block` acts as a relational depth-routing engine that strengthens both **Causal Transformers** (`+0.90%`) and **MoE** (`+0.21%`) on multi-step spatial planning tasks.
 2. **Minimum Subgroup Width Constraint (`SCAN`):** Because `Selective8Block` partitions layers into 8 polar/relational groups, hidden width must remain **`width >= 128`** (at least `16` neurons per subgroup); shrinking width to `48–64` starves individual comparison gates.
@@ -60,7 +60,7 @@ On continuous RGB image features extracted by `Conv2d` layers, a smooth `MLP` cl
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ```bash
 git clone https://github.com
